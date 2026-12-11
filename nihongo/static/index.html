@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anime Nihongo</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <strong class="brand">アニメ<span>nihongo</span></strong>
+  <label class="pick">Capítulo <select id="episode"></select></label>
+  <nav id="levels" aria-label="Nivel de lectura"></nav>
+  <button id="openWarm" class="ghost">Calentamiento</button>
+  <button id="openVocab" class="ghost">Mis palabras</button>
+  <button id="openSettings" class="ghost">Ajustes</button>
+</header>
+
+<main id="stage">
+  <video id="video" preload="auto"></video>
+  <div id="message" hidden></div>
+  <div id="subs" lang="ja">
+    <div id="ja"></div>
+    <div id="es" lang="es"></div>
+  </div>
+  <div id="controls">
+    <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Posición">
+    <div class="row">
+      <button id="prev" title="Frase anterior (←)">⏮</button>
+      <button id="play" title="Reproducir o pausar (espacio)">▶</button>
+      <button id="next" title="Frase siguiente (→)">⏭</button>
+      <button id="repeat" title="Repetir frase (R)">↻</button>
+      <span id="time">0:00 / 0:00</span>
+      <span class="grow"></span>
+      <button id="autopause" title="Pausar al final de cada frase (P)">Pausa por frase</button>
+      <button id="speed" title="Velocidad (- y +)">1×</button>
+      <input id="volume" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volumen">
+      <button id="full" title="Pantalla completa (F)">⛶</button>
+    </div>
+  </div>
+  <aside id="card" hidden></aside>
+  <aside id="panel" hidden></aside>
+  <div id="toast" role="status"></div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

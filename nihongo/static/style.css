@@ -1,0 +1,67 @@
+:root{--bg:#0e1014;--panel:#181b22;--line:#2a2f3a;--text:#e9ebf0;--dim:#98a0b0;--accent:#ff8a3d;--help:#ffd78c;
+ --part:#ffb86b;--verb:#7fd6a4;--adj:#8fc3ff;--adv:#d5a6ff;--name:#ffa3b5;--scale:1}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+a{color:inherit;text-decoration:none}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font:15px/1.5 "Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column}
+button,select,input{font:inherit;color:inherit}
+button{background:var(--line);border:0;border-radius:8px;padding:6px 12px;cursor:pointer}
+button:hover{background:#39404f}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header .ghost{padding:6px 7px} .ghost{background:none;color:var(--dim)} .ghost:hover{color:var(--text)}
+.on,#levels .on{background:var(--accent);color:#1a0e05}
+header{font-size:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 14px;border-bottom:1px solid var(--line)}
+.brand{font-size:17px;margin-right:8px} .brand span{color:var(--accent);margin-left:3px}
+.pick{color:var(--dim)} #episode{width:72px} select{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+#levels{display:flex;flex-wrap:wrap;gap:3px;background:var(--panel);padding:3px;border-radius:10px;margin:0 auto}
+#levels button:not(.on){background:none;color:var(--dim)}
+#levels button{padding:4px 8px;white-space:nowrap}
+#levels kbd{font:11px Consolas,monospace;opacity:.6;margin-right:5px}
+
+#stage{position:relative;flex:1;min-height:0;background:#000;overflow:hidden;display:flex;container-type:inline-size}
+#video{width:100%;height:100%;object-fit:contain}
+#stage.idle{cursor:none} #stage.idle #controls{opacity:0;pointer-events:none}
+#message{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:10px;background:var(--bg);padding:24px;z-index:3}
+#message h2{margin:0} #message p{margin:0;color:var(--dim);max-width:62ch} #message code{color:var(--help);word-break:break-all}
+progress{width:280px;accent-color:var(--accent)}
+
+#subs{position:absolute;left:3%;right:3%;bottom:96px;text-align:center;pointer-events:none;transition:bottom .2s;z-index:2}
+#stage.idle #subs{bottom:32px}
+#ja{font:600 calc(clamp(20px,3.3cqw,62px)*var(--scale))/1.35 "Yu Gothic UI","Noto Sans JP","Meiryo",sans-serif;
+ text-shadow:0 0 5px #000,0 0 5px #000,0 2px 3px #000}
+#ja.romaji{font-family:"Segoe UI",sans-serif}
+.who{font-size:.48em;color:var(--dim);margin-right:.6em}
+.w{display:inline-block;pointer-events:auto;cursor:pointer;border-radius:6px;padding:0 .07em}
+.w.gap{margin-right:.28em}
+.w:hover,.w.sel{background:#ff8a3d66}
+.w.punct{cursor:default;pointer-events:none}
+.saved{border-bottom:3px dotted var(--accent)}
+#ja rt{font:500 .47em/1.1 "Segoe UI","Yu Gothic UI",sans-serif;color:var(--help);padding:0 .08em}
+#ja.wait rt{visibility:hidden}
+#ja.color .part{color:var(--part)} #ja.color .verb,#ja.color .aux{color:var(--verb)} #ja.color .adj{color:var(--adj)}
+#ja.color .adv{color:var(--adv)} #ja.color .name{color:var(--name)}
+#es{font-size:calc(clamp(14px,1.7cqw,32px)*var(--scale));color:#d6dae3;text-shadow:0 0 4px #000,0 1px 3px #000;min-height:1.5em}
+
+#controls{position:absolute;left:0;right:0;bottom:0;padding:22px 16px 10px;background:linear-gradient(transparent,#000d);transition:opacity .25s}
+#controls input[type=range]{accent-color:var(--accent)} #seek{width:100%}
+.row{display:flex;align-items:center;gap:6px} .grow{flex:1} #volume{width:90px}
+#time{color:var(--dim);font-variant-numeric:tabular-nums;margin-left:6px}
+
+#card,#panel{position:absolute;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;overflow:auto}
+#card{top:16px;right:16px;width:min(360px,calc(100% - 32px));max-height:calc(100% - 32px);z-index:5}
+#panel{top:0;right:0;bottom:0;width:min(480px,100%);border-radius:0;border-width:0 0 0 1px;z-index:6}
+.x{position:absolute;top:10px;right:10px}
+#card .big{font:600 34px/1.5 "Yu Gothic UI","Noto Sans JP",sans-serif;padding-right:30px} #card rt{font-size:.42em;color:var(--help)}
+.rom{color:var(--help)} .tag{font-size:13px;color:var(--dim)}
+#card ol{margin:8px 0;padding-left:20px} #card .note{background:var(--bg);border-radius:8px;padding:8px 12px;margin:10px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#panel h2{margin:0 0 4px} #panel h3{margin:22px 0 6px;font-size:15px} #panel p{color:var(--dim);margin:0 0 10px}
+.item{padding:12px 0;border-bottom:1px solid var(--line)} .item b{font-size:20px}
+.item .sent{color:var(--dim);font-size:14px}
+.opt{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:8px 0} .opt small{display:block;color:var(--dim)}
+.opt>*:last-child{flex:none}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0} dt{font-family:Consolas,monospace;color:var(--help)} dd{margin:0}
+.legend span{margin-right:12px}
+#toast{position:absolute;top:18px;left:50%;transform:translateX(-50%);background:#000c;padding:8px 16px;border-radius:20px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+#toast.show{opacity:1}

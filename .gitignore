@@ -1,0 +1,24 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Configuracion local (rutas de tus videos)
+config.json
+
+# Recursos con copyright: subtitulos y videos (cada uno pone los suyos)
+subtitulos_ja/*
+!subtitulos_ja/.gitkeep
+(Netflix)*/
+(Netflix)*.zip
+*.srt
+*.ass
+*.mkv
+*.mp4
+
+# Datos generados (cache de video, diccionario, subtitulos extraidos)
+data/
+exportados/
+
+# Herramientas locales
+.claude/
